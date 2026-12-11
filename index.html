@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Editz By Abhi</title>
-<meta name="claude:search" content="Video editing portfolio of Abhishek Bhati, brand Editz By Abhi, with a dark night theme and yellow accents. Visitors watch a vertical showreel and play ads, AI videos, information videos, Instagram Reels and a podcast clip, filter work by category, and contact him on WhatsApp, email or Instagram. The owner can switch on an edit panel to change text, contact details, photo and videos. Also called an editor portfolio, showreel site or freelancer website.">
+<meta name="claude:search" content="Video editing portfolio of Abhishek Bhati, brand Editz By Abhi, with a dark night theme and yellow accents. Visitors watch a vertical showreel and play ads, AI videos, information videos, Instagram Reels and a podcast clip, filter work by category, and contact him on WhatsApp, email or Instagram. Also called an editor portfolio, showreel site or freelancer website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -206,33 +206,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
     <a id="cinsta"><span>Instagram</span><strong id="cig"></strong></a>
   </div>
 </div></section>
-<footer><div class="wrap"><span id="foot"></span><button class="btn" id="editBtn" hidden>✎ Edit website</button></div></footer>
+<footer><div class="wrap"><span id="foot"></span></div></footer>
 
-<style>
-#ed{position:fixed;inset:0 0 0 auto;width:min(460px,100vw);background:var(--panel);border-left:1px solid var(--line);z-index:20;display:flex;flex-direction:column;box-shadow:-30px 0 60px rgba(0,0,0,.5)}
-#ed[hidden]{display:none}
-#ed header{display:flex;gap:10px;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-#ed header h3{font-size:20px;margin-right:auto}
-#ed .body{overflow:auto;padding:8px 16px 40px;flex:1}
-#ed details{border-bottom:1px solid var(--line);padding:10px 0}#ed summary{font-weight:600;cursor:pointer;min-height:36px;display:flex;align-items:center}
-#ed label{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
-#ed input[type=text],#ed textarea{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
-#ed textarea{min-height:84px;resize:vertical}
-.row{display:flex;gap:6px;align-items:center;margin:8px 0}.row input{flex:1}
-.ib{min-width:40px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:15px}
-.ib:hover{border-color:var(--acc)}
-.witem{border:1px solid var(--line);border-radius:10px;padding:10px;margin:10px 0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}
-.witem img{width:64px;height:100px;object-fit:cover;border-radius:6px;background:#000}
-.witem .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-#msg{font-size:14px;padding:10px 16px;border-top:1px solid var(--line)}#msg:empty{display:none}
-.up{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:8px;border:1px dashed var(--acc);color:var(--acc);cursor:pointer;font-size:14px;font-weight:600}
-.up input{display:none}
-</style>
-<aside id="ed" hidden aria-label="Edit website">
-  <header><h3>Edit website</h3><button class="btn" id="cancel">Cancel</button><button class="btn p" id="save">Save &amp; publish</button></header>
-  <div class="body" id="edBody"></div>
-  <div id="msg" role="status"></div>
-</aside>
 
 <script>
 {
@@ -272,72 +247,6 @@ document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(
 $('#wave').innerHTML=Array.from({length:90},(_,i)=>`<i style="height:${18+Math.abs(Math.sin(i*.55)*Math.cos(i*.21))*78}%"></i>`).join('');
 render();
 
-/* ---------- owner editor ---------- */
-let assets=null,art=null;
-const msg=t=>$('#msg').textContent=t;
-const get=(p)=>p.split('.').reduce((o,k)=>o[k],D);
-const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],D)[l]=v};
-const fld=(label,p,big)=>`<label>${label}</label>${big?`<textarea data-p="${p}">${esc(get(p))}</textarea>`:`<input type="text" data-p="${p}" value="${esc(get(p))}">`}`;
-const up=(label,act,accept)=>`<label class="up">${label}<input type="file" accept="${accept}" data-up="${act}"></label>`;
-
-function drawEditor(){
-  const W=D.work.map((w,i)=>`<div class="witem"><img src="${esc(safeUrl(w.p))}" alt=""><div>
-    <input type="text" data-p="work.${i}.t" value="${esc(w.t)}" aria-label="Title">
-    <div class="row"><input type="text" data-p="work.${i}.c" value="${esc(w.c)}" list="catl" aria-label="Category"><input type="text" data-p="work.${i}.l" value="${esc(w.l)}" aria-label="Badge" style="max-width:90px"></div>
-    <div class="acts"><button class="ib" data-mv="${i},-1" aria-label="Move up">↑</button><button class="ib" data-mv="${i},1" aria-label="Move down">↓</button>${up('Replace video','w'+i,'video/mp4,video/webm')}<button class="ib" data-del="${i}" aria-label="Delete">✕</button></div></div></div>`).join('');
-  $('#edBody').innerHTML=`<datalist id="catl">${[...new Set(D.work.map(w=>w.c))].map(c=>`<option value="${esc(c)}">`).join('')}</datalist>
-  <details open><summary>Top section</summary>${fld('Brand name','brand')}${fld('Name line','name')}${fld('Headline (white)','h1a')}${fld('Headline (yellow)','h1b')}${fld('Status badge','status')}${fld('Intro','intro',1)}
-   ${D.facts.map((f,i)=>`<div class="row"><input type="text" data-p="facts.${i}.0" value="${esc(f[0])}" style="max-width:110px" aria-label="Number"><input type="text" data-p="facts.${i}.1" value="${esc(f[1])}" aria-label="Label"></div>`).join('')}
-   <label>Photo</label>${up('Upload new photo','photo','image/png,image/jpeg,image/webp')}</details>
-  <details><summary>Showreel</summary>${fld('Title','reelTitle')}${fld('Text','reelText',1)}<label>Points (one per line)</label><textarea data-lines="reelPoints">${esc(D.reelPoints.join('\n'))}</textarea><label>Showreel video</label>${up('Replace showreel','reel','video/mp4,video/webm')}</details>
-  <details open><summary>Videos (${D.work.length})</summary><p class="note">Video max 32 MB. Bigger files: export at 720p from CapCut first.</p>${up('+ Add new video','add','video/mp4,video/webm')}${W}<label>Google Drive link</label><input type="text" data-p="drive" value="${esc(D.drive)}"></details>
-  <details><summary>Services &amp; tools</summary>${D.services.map((s,i)=>`<div class="witem" style="grid-template-columns:1fr"><div><input type="text" data-p="services.${i}.0" value="${esc(s[0])}" aria-label="Service"><textarea data-p="services.${i}.1" style="margin-top:6px;min-height:60px">${esc(s[1])}</textarea><button class="ib" data-sdel="${i}" style="margin-top:6px">✕ Remove</button></div></div>`).join('')}<button class="ib" id="sadd" style="padding:0 12px">+ Add service</button><label>Tools (one per line)</label><textarea data-lines="tools">${esc(D.tools.join('\n'))}</textarea></details>
-  <details><summary>About</summary>${fld('Big number','aboutBig')}${fld('Title','aboutTitle')}${fld('Text','aboutText',1)}</details>
-  <details open><summary>Contact</summary>${fld('WhatsApp number (10 digits)','phone')}${fld('Email','email')}${fld('Instagram ID','insta')}</details>`;
-}
-const ed=$('#ed');
-ed.addEventListener('input',e=>{const t=e.target;
-  if(t.dataset.p){const p=t.dataset.p.split('.');set(t.dataset.p,t.value)}
-  else if(t.dataset.lines){D[t.dataset.lines]=t.value.split('\n').map(s=>s.trim()).filter(Boolean)}
-  render()});
-ed.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.mv){const[i,d]=t.dataset.mv.split(',').map(Number),j=i+d;if(j<0||j>=D.work.length)return;[D.work[i],D.work[j]]=[D.work[j],D.work[i]]}
-  else if(t.dataset.del){if(!t.classList.contains('sure')){t.classList.add('sure');t.textContent='Sure?';return}D.work.splice(+t.dataset.del,1)}
-  else if(t.dataset.sdel){D.services.splice(+t.dataset.sdel,1)}
-  else if(t.id==='sadd'){D.services.push(['New service','Short description'])}
-  else return;
-  const open=[...ed.querySelectorAll('details')].map(d=>d.open);drawEditor();ed.querySelectorAll('details').forEach((d,i)=>d.open=open[i]);render()});
-
-async function poster(file){
-  const v=document.createElement('video');v.muted=true;v.playsInline=true;v.src=URL.createObjectURL(file);
-  await new Promise((r,j)=>{v.onloadeddata=r;v.onerror=j});v.currentTime=Math.min(1.2,(v.duration||2)/2);
-  await new Promise(r=>v.onseeked=r);const c=document.createElement('canvas');c.width=540;c.height=Math.round(540*v.videoHeight/v.videoWidth);
-  c.getContext('2d').drawImage(v,0,0,c.width,c.height);const ar=v.videoWidth>v.videoHeight?'16/9':'9/16';const sec=Math.round(v.duration);
-  const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.82));URL.revokeObjectURL(v.src);return{blob,ar,len:Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')};
-}
-ed.addEventListener('change',async e=>{const inp=e.target;if(!inp.dataset.up||!inp.files[0])return;const f=inp.files[0],act=inp.dataset.up;
-  if(f.size>32*1024*1024){msg(`This file is ${Math.round(f.size/1048576)} MB — the limit is 32 MB. Export it smaller (720p) and try again.`);inp.value='';return}
-  try{msg('Uploading… please wait');
-    if(act==='photo'){const r=await assets.upload(f);D.photo=r.url}
-    else{const p=await poster(f);const [rv,rp]=await Promise.all([assets.upload(f),assets.upload(new File([p.blob],'poster.jpg',{type:'image/jpeg'}))]);
-      if(act==='reel')D.reel={v:rv.url,p:rp.url};
-      else if(act==='add')D.work.unshift({v:rv.url,p:rp.url,t:f.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' '),c:'Reels',l:p.len,ar:p.ar});
-      else{const w=D.work[+act.slice(1)];Object.assign(w,{v:rv.url,p:rp.url,ar:p.ar,l:p.len})}}
-    msg('Uploaded. Press "Save & publish" to make it live.');drawEditor();render();
-  }catch(err){msg('Upload failed: '+(err&&err.message||err))}inp.value=''});
-
-$('#editBtn').onclick=()=>{drawEditor();ed.hidden=false;msg('Changes show on the page as you type. Nothing goes live until you press Save.')};
-$('#cancel').onclick=()=>{D=JSON.parse(saved);render();ed.hidden=true;msg('')};
-$('#save').onclick=async()=>{const b=$('#save');b.disabled=true;msg('Publishing…');
-  try{let src='';try{const r=await fetch('index.html',{cache:'no-store'});if(r.ok)src=await r.text()}catch(_){}
-    if(!src.includes('<script id="data" type="application/json">'))throw new Error('could not read the page source');
-    const json=JSON.stringify(D).replace(/</g,'\\u003c');
-    const out=src.replace(/(<script id="data" type="application\/json">)[\s\S]*?(<\/script>)/,(_,a,z)=>a+json+z);
-    await art.publish(out);saved=JSON.stringify(D);msg('Saved! Your website is updated for everyone.');
-  }catch(err){msg((err&&err.code==='conflict')?'Someone else saved at the same time — the page will reload.':'Could not save: '+(err&&(err.message||err.code)||err))}
-  b.disabled=false};
-
-(async()=>{try{if(!window.claude)return;[assets,art]=await Promise.all([claude.use('assets'),claude.use('artifact')]);if(assets&&art)$('#editBtn').hidden=false}catch(_){}})();
 }
 </script>
 </body>
